@@ -1,0 +1,155 @@
+---
+name: eliza
+description: This is a new rule
+---
+
+CURSOR RULES FOR ELIZAOS AGENT BUILDS
+
+Goal
+
+* Build ElizaOS agents fast.
+* Stay inside the ElizaOS CLI workflow.
+* Keep work clean, repeatable, and safe for keys.
+
+Source of truth
+
+* Follow ElizaOS docs for install and CLI usage. ([ElizaOS Documentation][1])
+* Prefer project workflow over cloning the core monorepo. ([ElizaOS Documentation][1])
+
+Local prerequisites
+
+* Node.js 23.3+ installed.
+* Bun installed. ([ElizaOS Documentation][1])
+* Install CLI globally:
+
+  * bun i -g @elizaos/cli ([ElizaOS Documentation][1])
+* Verify CLI:
+
+  * elizaos --version ([ElizaOS Documentation][1])
+
+Project creation and run loop
+
+* Create a new project from CLI:
+
+  * elizaos create ([ElizaOS Documentation][2])
+* Start locally:
+
+  * elizaos start ([ElizaOS Documentation][3])
+* Treat a project as the deployable unit.
+
+  * One project holds one or more agents.
+  * Plugins live per agent or shared at project level. ([ElizaOS Documentation][4])
+
+Cursor behavior rules
+
+* Read first, write second.
+
+  * Open package.json, src entrypoints, agent config, and env templates before edits.
+* Make small diffs.
+
+  * One feature per commit-sized change.
+  * Keep edits localized. Avoid refactors unless required by the feature.
+* Keep commands Bun-first.
+
+  * Use bun install, bun run, bun test when scripts exist.
+* Never place secrets in code.
+
+  * Put keys in .env.
+  * Add .env to .gitignore.
+  * Add .env.sample with variable names only.
+* Keep TypeScript strict.
+
+  * Prefer explicit types on public functions.
+  * Avoid any. Add proper interfaces.
+
+Agent build standards
+
+* Personality and behavior
+
+  * Store agent persona in the character file used by the project.
+  * Keep prompts short and consistent.
+  * Split long instructions into sections: identity, goals, tools, constraints, tone.
+* Tools and actions
+
+  * Add actions as focused modules with clear inputs and outputs.
+  * Add validation on all external inputs.
+  * Log structured events for debugging.
+
+Plugin workflow
+
+* Use existing plugins first.
+* Add a custom plugin only when:
+
+  * No existing plugin fits.
+  * The feature needs project-specific logic.
+* When adding plugins:
+
+  * Keep plugin surface minimal.
+  * Expose only required actions.
+  * Add a short README inside the plugin folder.
+
+Environment variable rules
+
+* Required minimum for common quickstart paths includes an OpenAI key in many setups. ([ElizaOS Documentation][2])
+* All env vars belong in:
+
+  * .env for local
+  * .env.sample for sharing
+* Validate env vars at startup.
+
+  * Fail fast with a clear error message listing missing names.
+
+Database and memory
+
+* During CLI setup, choose database per target use.
+* For local-first testing, follow the quickstart defaults shown by the CLI prompts. ([ElizaOS Documentation][2])
+
+Web UI expectations
+
+* If the project exposes a local web interface, assume localhost access patterns from docs.
+* If port conflicts appear, detect and report the process holding the port. ([ElizaOS Documentation][5])
+
+Testing and verification checklist
+
+* After any change:
+
+  * bun install
+  * elizaos start
+  * Run one smoke interaction for each new action
+* Add a minimal test harness when logic grows:
+
+  * Pure functions get unit tests.
+  * Network calls get mocked.
+
+Troubleshooting playbook
+
+* Node version mismatch
+
+  * node --version then upgrade to 23.3+. ([ElizaOS Documentation][1])
+* Bun missing
+
+  * bun --version then install Bun. ([ElizaOS Documentation][1])
+* CLI missing
+
+  * Re-run bun i -g @elizaos/cli. ([ElizaOS Documentation][1])
+* Windows setup
+
+  * Use WSL2 or Git Bash per ElizaOS install guidance. ([ElizaOS Documentation][1])
+
+Output expectations for Cursor
+
+* When asked to add a feature, deliver:
+
+  * File list touched
+  * Exact edit plan in 5 to 10 steps
+  * Patch-style code changes
+  * Run commands
+  * One-paragraph verification notes
+
+
+[1]: https://docs.elizaos.ai/installation?utm_source=chatgpt.com "Installation"
+[2]: https://docs.elizaos.ai/quickstart?utm_source=chatgpt.com "Quickstart - ElizaOS Documentation"
+[3]: https://docs.elizaos.ai/?utm_source=chatgpt.com "ElizaOS Documentation: Overview"
+[4]: https://docs.elizaos.ai/projects/overview?utm_source=chatgpt.com "Overview - ElizaOS Documentation"
+[5]: https://docs.elizaos.ai/plugin-registry/knowledge/quick-start?utm_source=chatgpt.com "Quick Start Guide"
+
